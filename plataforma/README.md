@@ -55,12 +55,17 @@ sorteada e gravada em `plataforma/PRIMEIRO-ACESSO.txt`, que está no `.gitignore
 entrar com ela, a plataforma pede na hora para trocar por uma senha sua. Se a conta já
 existir no Supabase (outra pessoa da equipe subiu antes), a senha dela não é mexida.
 
-**6. Testes.** Não precisam de chave nem de internet: usam um Supabase de mentira e um
-SQLite temporário.
+**6. Testes.** São 175, e não precisam de chave nem de internet: usam um Supabase de
+mentira, um SQLite temporário e cópias temporárias dos modelos. Os de tela abrem um
+navegador de verdade (Chromium) e conferem também a acessibilidade. O GitHub roda todos a
+cada push. O que cada um verifica está em
+[`docs/plano-de-testes.md`](../docs/plano-de-testes.md).
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest
+python -m playwright install chromium   # só na primeira vez
+python -m pytest                        # tudo
+python -m pytest -m "not e2e"           # sem os testes de tela, mais rápido
 ```
 
 **7. Onde ficam os dados.** Na sua máquina, o banco é o arquivo `plataforma/bionalya.db`
@@ -203,7 +208,7 @@ plataforma/
   supabase/
     emails/       modelos de e-mail em português (confirmação, senha nova)
     configurar.py configura o login do projeto no Supabase de uma vez
-  testes/         testes do fluxo de acesso, com um Supabase de mentira
+  testes/         testes da API, do pipeline e dos modelos; e2e/ tem os de tela
   .env.example    as variáveis, para copiar para .env
   Dockerfile      para hospedar (na sua máquina não precisa)
   bionalya.db     o banco local (gerado na primeira execução)

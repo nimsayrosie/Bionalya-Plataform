@@ -28,7 +28,7 @@
   --superficie:           var(--branco);
   --superficie-destaque:  var(--marca-rosa-claro);
   --texto:                var(--marca-roxo);
-  --roxo-suave:           rgba(48, 26, 75, 0.58);   /* texto de apoio */
+  --roxo-suave:           rgba(48, 26, 75, 0.66);   /* texto de apoio; abaixo de 0.64 não passa WCAG AA */
   --contorno:             var(--marca-roxo);
   --linha:                rgba(48, 26, 75, 0.18);   /* divisórias finas */
   --rotulo:               var(--marca-verde);       /* rótulos em versalete */
@@ -1048,3 +1048,12 @@ td.dado {
 .lista-analises li:first-child { border-top: 0; }
 .lista-analises .analise-texto { flex: 1 1 16rem; font-size: var(--t-sm); }
 .lista-analises .vazio { color: var(--roxo-suave); font-size: var(--t-sm); }
+
+/* Legenda dos termos da tela Modelos (AUC, sensibilidade, os quatro algoritmos).
+   Veio do teste com usuários: os três participantes não entenderam a diferença
+   entre os modelos (U01 no plano de testes). */
+.legenda-titulo { font-size: var(--t-md); margin-bottom: var(--esp-2); }
+.legenda { margin: 0; }
+.legenda dt { font-weight: 700; }
+.legenda dd { margin: 0.15rem 0 0.75rem; font-size: var(--t-sm); line-height: 1.55; }
+.legenda dd:last-child { margin-bottom: 0; }
