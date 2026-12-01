@@ -1052,11 +1052,66 @@ td.dado {
 /* Legenda dos termos da tela Modelos (AUC, sensibilidade, os quatro algoritmos).
    Veio do teste com usuários: os três participantes não entenderam a diferença
    entre os modelos (U01 no plano de testes). */
-.legenda-titulo { font-size: var(--t-md); margin-bottom: var(--esp-2); }
+.legenda-intro { color: var(--roxo-suave); margin: 0 0 var(--esp-2); max-width: 52rem; }
+.legenda-titulo { font-size: var(--t-md); margin-bottom: 0.25rem; }
 .legenda { margin: 0; }
-.legenda dt { font-weight: 700; }
-.legenda dd { margin: 0.15rem 0 0.75rem; font-size: var(--t-sm); line-height: 1.55; }
-.legenda dd:last-child { margin-bottom: 0; }
+.legenda-item {
+  padding: 0.75rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--contorno) 20%, transparent);
+}
+.legenda-item:first-child { border-top: 0; }
+.legenda dt {
+  font-weight: 700;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+}
+.legenda dd { margin: 0.25rem 0 0; font-size: var(--t-sm); line-height: 1.55; }
+
+/* régua da AUC: de 0,5 (chute) a 1 (separa todos) */
+.escala-auc {
+  position: relative;
+  height: 10px;
+  margin: 0.7rem 0 0.35rem;
+  border: var(--borda);
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--superficie), var(--preenche));
+}
+.escala-marcador {
+  position: absolute; top: -7px;
+  width: 4px; height: 20px;
+  border-radius: 2px;
+  background: var(--texto);
+  transform: translateX(-50%);
+}
+.escala-rotulos {
+  display: flex; justify-content: space-between; gap: 0.5rem;
+  font-size: var(--t-xs); color: var(--roxo-suave);
+}
+#escala-texto { font-weight: 700; color: var(--texto); }
+
+/* eixo dos modelos: do mais simples ao mais complexo */
+.eixo-modelos {
+  display: flex; justify-content: space-between;
+  margin: 0.5rem 0 0.25rem; padding-bottom: 0.35rem;
+  font-size: var(--t-xs); color: var(--roxo-suave);
+  border-bottom: 2px solid var(--contorno);
+  position: relative;
+}
+.eixo-modelos::after {
+  content: ""; position: absolute; right: -2px; bottom: -6px;
+  border: 5px solid transparent; border-left: 8px solid var(--contorno);
+}
+.passo-modelo {
+  display: inline-grid; place-items: center;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 999px;
+  background: var(--preenche); color: var(--sobre-preenche);
+  font-size: var(--t-xs);
+}
+.legenda-nota {
+  margin: 0.5rem 0 0; padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--contorno) 20%, transparent);
+  font-size: var(--t-sm); color: var(--roxo-suave);
+}
 
 /* Explicação curta de cada número da tela de resultado. Veio do teste com
    usuários (U02 no plano de testes). */

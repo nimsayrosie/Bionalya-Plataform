@@ -83,43 +83,71 @@
 
     <section class="secao" aria-labelledby="t-como-ler">
       <h2 id="t-como-ler">Como ler esta tabela</h2>
+      <p class="legenda-intro">Cada linha é um modelo. Cada coluna mede, de um jeito diferente,
+         quanto ele acertou nos isolados que ficaram de fora do treino.</p>
       <div class="grade grade-2">
         <div class="cartao">
-          <h3 class="legenda-titulo">O que cada número quer dizer</h3>
+          <h3 class="legenda-titulo">O que cada coluna mede</h3>
           <dl class="legenda" id="legenda-numeros">
-            <dt>AUC</dt>
-            <dd>Vai de 0,5 a 1 e mede o quanto o modelo separa resistentes de sensíveis.
-                0,5 é o mesmo que chutar; quanto mais perto de 1, melhor ele separa.</dd>
-            <dt>Sensibilidade</dt>
-            <dd>Dos isolados que eram resistentes no laboratório, quantos o modelo
-                acertou.</dd>
-            <dt>Especificidade</dt>
-            <dd>Dos isolados que eram sensíveis no laboratório, quantos o modelo
-                acertou.</dd>
-            <dt>Falsos negativos</dt>
-            <dd>Isolados resistentes que o modelo chamou de sensíveis. É o erro mais
-                perigoso, porque levaria a escolher um antibiótico que não funciona.</dd>
-            <dt>Em uso</dt>
-            <dd>O modelo que responde por padrão na Nova análise. Começa sendo o de maior
-                AUC e pode ser trocado na tela Antibióticos.</dd>
+            <div class="legenda-item">
+              <dt>AUC</dt>
+              <dd>O quanto o modelo separa resistentes de sensíveis.
+                <div class="escala-auc" id="escala-auc">
+                  <span class="escala-marcador" id="escala-marcador" hidden></span>
+                </div>
+                <div class="escala-rotulos">
+                  <span>0,5 · chute</span>
+                  <span id="escala-texto"></span>
+                  <span>1 · separa todos</span>
+                </div>
+              </dd>
+            </div>
+            <div class="legenda-item">
+              <dt>Sensibilidade</dt>
+              <dd>Dos isolados resistentes de verdade, quantos o modelo reconheceu.</dd>
+            </div>
+            <div class="legenda-item">
+              <dt>Especificidade</dt>
+              <dd>Dos isolados sensíveis de verdade, quantos o modelo reconheceu.</dd>
+            </div>
+            <div class="legenda-item">
+              <dt>Falsos negativos <span class="etiqueta etiqueta-resistente">o erro mais perigoso</span></dt>
+              <dd>Resistentes que o modelo chamou de sensíveis: levariam a escolher um
+                  antibiótico que não funciona. Quanto menor, melhor.</dd>
+            </div>
+            <div class="legenda-item">
+              <dt>Em uso <span class="etiqueta etiqueta-neutra">Em uso</span></dt>
+              <dd>O modelo que responde na Nova análise. Começa sendo o de maior AUC e pode
+                  ser trocado na tela Antibióticos.</dd>
+            </div>
           </dl>
         </div>
         <div class="cartao">
           <h3 class="legenda-titulo">Os quatro modelos</h3>
+          <p class="eixo-modelos"><span>Mais simples de explicar</span><span>Mais complexo</span></p>
           <dl class="legenda" id="legenda-modelos">
-            <dt>Regressão Logística</dt>
-            <dd>Dá um peso a cada gene e soma. É a mais fácil de explicar: dá para ver
-                quanto cada gene empurra para resistente ou para sensível.</dd>
-            <dt>Random Forest</dt>
-            <dd>Muitas árvores de decisão, do tipo "se tem este gene, então...", votam,
-                e o resultado é o da maioria.</dd>
-            <dt>XGBoost</dt>
-            <dd>Também usa árvores de decisão, mas cada árvore nova corrige os erros das
-                anteriores.</dd>
-            <dt>Redes Neurais</dt>
-            <dd>Combina os genes em camadas e encontra padrões entre eles. Costuma acertar
-                bem, mas é a mais difícil de explicar.</dd>
+            <div class="legenda-item">
+              <dt><span class="passo-modelo" aria-hidden="true">1</span> Regressão Logística</dt>
+              <dd>Dá um peso a cada gene e soma. Dá para ver quanto cada gene empurrou para
+                  resistente ou para sensível.</dd>
+            </div>
+            <div class="legenda-item">
+              <dt><span class="passo-modelo" aria-hidden="true">2</span> Random Forest</dt>
+              <dd>Muitas árvores de decisão (“se tem este gene, então...”) votam, e vale a
+                  maioria.</dd>
+            </div>
+            <div class="legenda-item">
+              <dt><span class="passo-modelo" aria-hidden="true">3</span> XGBoost</dt>
+              <dd>Árvores em sequência: cada uma corrige os erros das anteriores.</dd>
+            </div>
+            <div class="legenda-item">
+              <dt><span class="passo-modelo" aria-hidden="true">4</span> Redes Neurais</dt>
+              <dd>Combina os genes em camadas e acha padrões entre eles. É a mais difícil
+                  de explicar.</dd>
+            </div>
           </dl>
+          <p class="legenda-nota">Por isso a explicação gene a gene do resultado vem sempre
+             da Regressão Logística, qualquer que seja o modelo em uso.</p>
         </div>
       </div>
     </section>
@@ -176,6 +204,20 @@ document.addEventListener("DOMContentLoaded", function () {
     var alerta = document.getElementById("alerta");
     alerta.hidden = !d.alerta;
     if (d.alerta) alerta.textContent = d.alerta;
+
+    // Régua da AUC na legenda: marca onde fica o modelo em uso.
+    var emUso = d.comparacao.filter(function (m) { return m.id === d.escolhido; })[0];
+    var marcador = document.getElementById("escala-marcador");
+    var textoEscala = document.getElementById("escala-texto");
+    if (emUso && typeof emUso.auc === "number") {
+      var pos = Math.max(0, Math.min(1, (emUso.auc - 0.5) / 0.5)) * 100;
+      marcador.style.left = pos + "%";
+      marcador.hidden = false;
+      textoEscala.textContent = "em uso: " + Bio.num(emUso.auc);
+    } else {
+      marcador.hidden = true;
+      textoEscala.textContent = "";
+    }
 
     var corpo = document.getElementById("corpo-tabela");
     corpo.innerHTML = "";
