@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 import secrets
+import shutil
 import tempfile
 import time
 import uuid
@@ -40,6 +41,16 @@ os.environ.update({
     "BIONALYA_ADMIN_SENHA": "SenhaAdmin123",
     "BIONALYA_DEMO_EMAIL": "", "BIONALYA_DEMO_SENHA": "",
 })
+
+# Modelos e bases enviadas vão para pastas temporárias: um teste que treina um
+# modelo ou importa uma base não pode mexer nos arquivos do repositório. Os
+# modelos versionados são copiados, para a plataforma subir com os seis.
+from api import config  # noqa: E402
+
+MODELOS_DO_REPOSITORIO = config.PASTA_MODELOS
+config.PASTA_MODELOS = PASTA / "modelos"
+shutil.copytree(MODELOS_DO_REPOSITORIO, config.PASTA_MODELOS)
+config.PASTA_ENVIADAS = PASTA / "enviadas"
 
 
 class SupabaseFalso:
@@ -247,3 +258,81 @@ def cliente(supabase, correio_enviado):
 
 def cab(token):
     return {"Authorization": f"Bearer {token}"}
+
+
+# --------------------------------------------------------------------------- #
+# Testes de tela (testes/e2e/): um navegador de verdade, pelo Playwright.
+#
+# A plataforma sobe numa thread do próprio pytest, e não num processo
+# separado, para usar o mesmo Supabase de mentira e o mesmo banco temporário
+# dos testes da API. Assim nada precisa de chave nem de rede.
+#
+#   Só eles:            python -m pytest -m e2e
+#   Tudo menos eles:    python -m pytest -m "not e2e"
+#   Primeira vez:       python -m playwright install chromium
+# --------------------------------------------------------------------------- #
+
+def _chromium_instalado() -> bool:
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            return Path(p.chromium.executable_path).exists()
+    except Exception:
+        return False
+
+
+def pytest_collection_modifyitems(config, items):
+    de_tela = [i for i in items if "/e2e/" in Path(i.fspath).as_posix()]
+    for item in de_tela:
+        item.add_marker(pytest.mark.e2e)
+    # Só confere o navegador se algum teste de tela vai rodar de fato.
+    if de_tela and config.getoption("markexpr", "") != "not e2e" \
+            and not _chromium_instalado():
+        pular = pytest.mark.skip(
+            reason="Chromium não instalado: python -m playwright install chromium")
+        for item in de_tela:
+            item.add_marker(pular)
+
+
+@pytest.fixture(scope="session")
+def servidor(cliente):
+    """A plataforma inteira (API e telas) num endereço local.
+
+    Depende de `cliente` para a API já ter subido uma vez (banco criado, admin
+    semeado) e para os testes poderem preparar contas pela API."""
+    import socket
+    import threading
+
+    import uvicorn
+    from api.main import app
+
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        porta = s.getsockname()[1]
+    srv = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=porta,
+                                        log_level="warning", lifespan="off"))
+    t = threading.Thread(target=srv.run, daemon=True)
+    t.start()
+    limite = time.time() + 20
+    while not srv.started:
+        if time.time() > limite:
+            raise RuntimeError("a plataforma não subiu para os testes de tela")
+        time.sleep(0.05)
+    yield f"http://127.0.0.1:{porta}"
+    srv.should_exit = True
+    t.join(timeout=5)
+
+
+@pytest.fixture(scope="session")
+def base_url(servidor):
+    """O pytest-playwright usa isto como raiz de page.goto("/...")."""
+    return servidor
+
+
+@pytest.fixture
+def erros_js(page):
+    """Junta os erros de JavaScript da página. O teste falha se sobrar algum."""
+    erros = []
+    page.on("pageerror", lambda e: erros.append(str(e)))
+    yield erros
+    assert not erros, erros

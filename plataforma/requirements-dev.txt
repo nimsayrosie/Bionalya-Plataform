@@ -1,4 +1,11 @@
 # Para rodar os testes:  pip install -r requirements-dev.txt
+#                        python -m playwright install chromium   (só na primeira vez)
 #                        python -m pytest
+#
+# Sem o Chromium instalado, os testes de tela (testes/e2e) são pulados e o
+# resto roda igual. Plano de testes em docs/plano-de-testes.md.
 -r requirements.txt
 pytest==8.4.2
+playwright==1.55.0
+pytest-playwright==0.7.1
+axe-playwright-python==0.1.8

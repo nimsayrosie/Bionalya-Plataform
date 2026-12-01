@@ -81,6 +81,49 @@
       <p class="ajuda" style="margin-top:0.75rem;color:var(--roxo-suave)" id="nota-treino"></p>
     </section>
 
+    <section class="secao" aria-labelledby="t-como-ler">
+      <h2 id="t-como-ler">Como ler esta tabela</h2>
+      <div class="grade grade-2">
+        <div class="cartao">
+          <h3 class="legenda-titulo">O que cada número quer dizer</h3>
+          <dl class="legenda" id="legenda-numeros">
+            <dt>AUC</dt>
+            <dd>Vai de 0,5 a 1 e mede o quanto o modelo separa resistentes de sensíveis.
+                0,5 é o mesmo que chutar; quanto mais perto de 1, melhor ele separa.</dd>
+            <dt>Sensibilidade</dt>
+            <dd>Dos isolados que eram resistentes no laboratório, quantos o modelo
+                acertou.</dd>
+            <dt>Especificidade</dt>
+            <dd>Dos isolados que eram sensíveis no laboratório, quantos o modelo
+                acertou.</dd>
+            <dt>Falsos negativos</dt>
+            <dd>Isolados resistentes que o modelo chamou de sensíveis. É o erro mais
+                perigoso, porque levaria a escolher um antibiótico que não funciona.</dd>
+            <dt>Em uso</dt>
+            <dd>O modelo que responde por padrão na Nova análise. Começa sendo o de maior
+                AUC e pode ser trocado na tela Antibióticos.</dd>
+          </dl>
+        </div>
+        <div class="cartao">
+          <h3 class="legenda-titulo">Os quatro modelos</h3>
+          <dl class="legenda" id="legenda-modelos">
+            <dt>Regressão Logística</dt>
+            <dd>Dá um peso a cada gene e soma. É a mais fácil de explicar: dá para ver
+                quanto cada gene empurra para resistente ou para sensível.</dd>
+            <dt>Random Forest</dt>
+            <dd>Muitas árvores de decisão, do tipo "se tem este gene, então...", votam,
+                e o resultado é o da maioria.</dd>
+            <dt>XGBoost</dt>
+            <dd>Também usa árvores de decisão, mas cada árvore nova corrige os erros das
+                anteriores.</dd>
+            <dt>Redes Neurais</dt>
+            <dd>Combina os genes em camadas e encontra padrões entre eles. Costuma acertar
+                bem, mas é a mais difícil de explicar.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <section class="secao" aria-labelledby="t-genes-modelo">
       <h2 id="t-genes-modelo">Genes mais importantes para o modelo</h2>
       <p style="color:var(--roxo-suave);margin-bottom:1rem" id="nota-importancia"></p>

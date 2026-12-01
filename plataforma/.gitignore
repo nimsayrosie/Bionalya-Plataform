@@ -11,3 +11,6 @@ __pycache__/
 # Os modelos treinados VÃO para o repositório, de propósito: sem eles a
 # hospedagem subiria sem nenhum antibiótico, e treinar na nuvem exigiria a
 # base completa de 32 MB. São ~11 MB em modelos/<base>/.
+
+# capturas dos testes de tela que falharam
+resultados-telas/
