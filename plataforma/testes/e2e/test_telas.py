@@ -92,6 +92,15 @@ def test_ct07_da_marcacao_dos_genes_ao_resultado(page, pesquisadora, erros_js):
     expect(page.locator("#m-auc")).not_to_have_text("—")
 
 
+def test_ct07_resultado_explica_os_numeros(page, pesquisadora, erros_js):
+    """U02 do teste com usuários: cada número do resultado vem com explicação."""
+    entrar(page, pesquisadora)
+    _analisar(page, CIPRO, ["gyrA_S91F", "parC_S87R"])
+    expect(page.locator("#explica-probabilidade")).to_be_visible()
+    expect(page.locator("#explica-probabilidade")).to_contain_text("limiar")
+    expect(page.locator("section[aria-labelledby=t-confianca] .explica")).to_have_count(3)
+
+
 def test_ct07_sem_mutacao_sai_sensivel(page, pesquisadora, erros_js):
     entrar(page, pesquisadora)
     _analisar(page, CIPRO, ["mtrR"])

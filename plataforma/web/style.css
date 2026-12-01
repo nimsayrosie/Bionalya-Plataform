@@ -1057,3 +1057,7 @@ td.dado {
 .legenda dt { font-weight: 700; }
 .legenda dd { margin: 0.15rem 0 0.75rem; font-size: var(--t-sm); line-height: 1.55; }
 .legenda dd:last-child { margin-bottom: 0; }
+
+/* Explicação curta de cada número da tela de resultado. Veio do teste com
+   usuários (U02 no plano de testes). */
+.explica { display: block; margin-top: 0.4rem; font-size: var(--t-sm); color: var(--roxo-suave); line-height: 1.5; }

@@ -9,9 +9,9 @@ Como rodar, da pasta `plataforma/`:
 ```bash
 pip install -r requirements-dev.txt
 python -m playwright install chromium      # só na primeira vez
-python -m pytest                           # tudo: 175 testes, cerca de 1 min e meio
+python -m pytest                           # tudo: 176 testes, cerca de 1 min e meio
 python -m pytest -m "not e2e"              # sem os testes de tela: 135 testes, ~35 s
-python -m pytest -m e2e                    # só os de tela: 40 testes, ~50 s
+python -m pytest -m e2e                    # só os de tela: 41 testes, ~50 s
 ```
 
 Nada disso precisa de chave, de internet ou do Supabase de verdade: os testes usam um
@@ -24,7 +24,7 @@ os testes não altera nenhum arquivo do repositório.
 
 A verificação começou manual, em sessões de teste exploratório sobre o sistema em
 funcionamento, e foi automatizada na etapa final. Hoje toda alteração enviada ao GitHub
-dispara 175 testes automáticos (GitHub Actions, arquivo `.github/workflows/testes.yml`),
+dispara 176 testes automáticos (GitHub Actions, arquivo `.github/workflows/testes.yml`),
 e uma alteração que quebre qualquer um deles aparece como reprovada no pull request antes
 de chegar à hospedagem.
 
@@ -60,7 +60,7 @@ telas chamam e confere a resposta: previsão, painel, envio e remoção de bases
 cadastro, login, papéis, histórico e prazos da LGPD. Verifica que o servidor recusa toda
 operação acima do papel de quem pede, e não só que a tela esconde o botão (RNF12).
 
-**Teste de sistema e de aceitação, pelas telas** (`testes/e2e/test_telas.py`, 40 testes).
+**Teste de sistema e de aceitação, pelas telas** (`testes/e2e/test_telas.py`, 41 testes).
 Um navegador de verdade (Chromium, controlado pelo Playwright) abre a plataforma e faz o
 que uma pessoa faria: entra, marca os genes, analisa, lê o resultado, envia uma base. Em
 cada tela também roda o axe-core, a mesma ferramenta de acessibilidade usada pelo
@@ -95,7 +95,7 @@ passaram na execução de 22/11/2026.
 | CT04 | RF08, RF09, RNF02 | Treinar os quatro modelos para um antibiótico e conferir se a AUC de cada um é calculada e exibida para comparação | `test_pipeline.py`, `test_qualidade_modelos.py` (6 antibióticos) |
 | CT05 | RNF01 | Medir o tempo entre informar o perfil genético e receber a previsão: menos de 2 segundos pela API, para os seis antibióticos, e menos de 10 segundos pela tela, contando o carregamento | `test_previsao_e_bases.py`, `e2e/test_telas.py` |
 | CT06 | RF10, RNF07 | Repetir o treinamento para outros antibióticos (tetraciclina, azitromicina) sem alterar a lógica do pipeline | `test_pipeline.py` |
-| CT07 | RF03, RF11, RF15 | Selecionar o antibiótico, marcar os genes de um isolado e conferir a probabilidade, a classe, os genes reconhecidos e ignorados, com cada um dos quatro modelos | `test_previsao_e_bases.py` (8 testes), `e2e/test_telas.py` (3 testes) |
+| CT07 | RF03, RF11, RF15 | Selecionar o antibiótico, marcar os genes de um isolado e conferir a probabilidade, a classe, os genes reconhecidos e ignorados, com cada um dos quatro modelos | `test_previsao_e_bases.py` (8 testes), `e2e/test_telas.py` (4 testes) |
 | CT08 | RF12, RN06 | Conferir se o aviso de protótipo de pesquisa aparece junto de todo resultado: 6 antibióticos × 4 modelos, no resultado reaberto do histórico e visível na tela | `test_previsao_e_bases.py` (7 testes), `e2e/test_telas.py` |
 | CT09 | RNF11 | Entrar com conta de usuário comum e de administrador, conferindo que a senha é aceita, a sessão é criada, a senha errada é recusada e a sessão termina ao sair | `test_acesso.py`, `test_token.py`, `e2e/test_telas.py` (4 testes) |
 | CT10 | RNF12 | Conferir que a conta de usuário comum não alcança as funções restritas: 11 rotas de equipe e administrador respondem 403, as telas restritas redirecionam e o menu não as mostra | `test_previsao_e_bases.py` (14 testes), `e2e/test_telas.py` (4 testes) |
@@ -172,7 +172,7 @@ alguns indicadores do resultado.
 | Código | Problema | Quantos relataram | Melhoria | Situação |
 |---|---|---|---|---|
 | U01 | Diferença entre os quatro modelos não é clara | 3 de 3 | Seção "Como ler esta tabela" na tela Modelos: o que é AUC, sensibilidade, especificidade, falso negativo e "Em uso", e uma frase simples sobre cada modelo | **Corrigido.** Verificado por teste de tela (CT16) e pelo axe-core nos dois temas |
-| U02 | Indicadores e termos técnicos sem explicação | 3 de 3 | Legenda dos termos junto do resultado | Proposto |
+| U02 | Indicadores e termos técnicos sem explicação | 3 de 3 | Na tela do resultado, uma frase curta sob a probabilidade, o limiar, a AUC, a sensibilidade e o número de isolados do treino | **Corrigido.** Verificado por teste de tela (CT07) |
 | U03 | Nomes de genes e mutações pouco familiares | 2 de 3 | Explicar o formato do nome (gene\_mutação, como gyrA\_S91F) na Nova análise | Proposto |
 
 **Limitações.** O grupo é pequeno, e o perfil não é o público-alvo principal: dois
@@ -202,7 +202,7 @@ Os defeitos D01 a D09 continuam como estão no documento. A automação encontro
 | Métrica | Valor | Leitura |
 |---|---|---|
 | Casos de teste | 24 | Os 16 da versão anterior e mais 8, que cobrem as regras de negócio RN01 a RN08. A RN09 é uma decisão de escopo, não um comportamento do sistema |
-| Testes automáticos | 175 | 24 de unidade, 34 de qualidade dos modelos, 77 de integração e 40 de tela |
+| Testes automáticos | 176 | 24 de unidade, 34 de qualidade dos modelos, 77 de integração e 41 de tela |
 | Requisitos cobertos | 16 de 16 funcionais, 11 de 12 não funcionais | Fica de fora o RNF08 (manutenibilidade), que é verificado por leitura do código, não por teste |
 | Casos aprovados | 24 de 24 | Nenhum caso permanece reprovado na entrega |
 | Tempo da bateria inteira | cerca de 1 min e meio | Os dois blocos rodam em paralelo no GitHub Actions |

@@ -69,6 +69,9 @@
       </div>
 
       <p class="ajuda" style="margin-top:1rem;color:var(--roxo-suave)" id="texto-limiar"></p>
+      <p class="ajuda explica" id="explica-probabilidade">A probabilidade é a chance,
+        segundo o modelo, de o isolado ser resistente. O limiar é o ponto de corte: acima
+        dele, o resultado aparece como resistente.</p>
     </section>
 
     <section class="secao" aria-labelledby="t-genes">
@@ -93,15 +96,21 @@
         <div class="cartao">
           <span class="rotulo">AUC no teste</span>
           <span class="numero" id="m-auc">—</span>
+          <span class="ajuda explica">De 0,5 (chute) a 1. Quanto mais perto de 1, melhor o
+            modelo separa resistentes de sensíveis.</span>
         </div>
         <div class="cartao">
           <span class="rotulo">Sensibilidade</span>
           <span class="numero" id="m-sens">—</span>
+          <span class="ajuda explica">Dos isolados resistentes do teste, quantos o modelo
+            acertou.</span>
         </div>
         <div class="cartao">
           <span class="rotulo">Treinado com</span>
           <span class="numero" id="m-treino">—</span>
           <span class="ajuda">isolados</span>
+          <span class="ajuda explica">Isolados com resultado de laboratório usados para
+            treinar. Quanto mais, mais confiável.</span>
         </div>
       </div>
       <p class="ajuda" style="margin-top:0.75rem;color:var(--roxo-suave)" id="versao-modelo"></p>

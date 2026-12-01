@@ -55,7 +55,7 @@ sorteada e gravada em `plataforma/PRIMEIRO-ACESSO.txt`, que está no `.gitignore
 entrar com ela, a plataforma pede na hora para trocar por uma senha sua. Se a conta já
 existir no Supabase (outra pessoa da equipe subiu antes), a senha dela não é mexida.
 
-**6. Testes.** São 175, e não precisam de chave nem de internet: usam um Supabase de
+**6. Testes.** São 176, e não precisam de chave nem de internet: usam um Supabase de
 mentira, um SQLite temporário e cópias temporárias dos modelos. Os de tela abrem um
 navegador de verdade (Chromium) e conferem também a acessibilidade. O GitHub roda todos a
 cada push. O que cada um verifica está em
