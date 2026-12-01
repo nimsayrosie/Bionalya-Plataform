@@ -223,6 +223,9 @@ def test_ct16_tela_modelos_explica_os_termos(page, pesquisadora, erros_js):
     modelos = page.locator("#legenda-modelos")
     for nome in ("Regressão Logística", "Random Forest", "XGBoost", "Redes Neurais"):
         expect(modelos.locator("dt", has_text=nome)).to_be_visible()
+    # a régua da AUC marca o modelo em uso
+    expect(page.locator("#escala-marcador")).to_be_visible()
+    expect(page.locator("#escala-texto")).to_contain_text("em uso: 0,9")
 
 
 # ------------------------------------------------- CT15: tema e contraste
