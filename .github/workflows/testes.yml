@@ -5,6 +5,9 @@
 #   api    pipeline de dados, qualidade dos modelos, previsão, bases, acesso e LGPD
 #   telas  um navegador de verdade (Chromium) clicando nas telas, mais a checagem
 #          de acessibilidade WCAG AA. Se falhar, a captura da tela fica em Artifacts.
+#
+# O sistema fica fixo no Ubuntu 24.04: o Playwright 1.55 nao instala o Chromium
+# no 26.04, que virou o ubuntu-latest.
 
 name: Testes
 
@@ -16,7 +19,7 @@ on:
 jobs:
   api:
     name: API, dados e modelos
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
@@ -33,7 +36,7 @@ jobs:
 
   telas:
     name: Telas e acessibilidade
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
